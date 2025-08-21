@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Step</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+<header>
+    <h1>Smart Step</h1>
+</header>
+
+<main>
+    <!-- Map at the top -->
+    <div id="map"></div>
+
+    <!-- Emergency Buttons -->
+    <section id="emergencyButtons">
+        <button id="sosBtn">🚨 SOS</button>
+        <button id="shareLocationBtn">📍 Share Live Location</button>
+        <button id="safeRouteBtn">🛡️ Safe Route</button>
+    </section>
+
+    <!-- Emergency Contacts -->
+    <section id="contacts">
+        <h2>Call Emergency Contacts</h2>
+        <button onclick="window.location.href='tel:100'">Police</button>
+        <button onclick="window.location.href='tel:108'">Ambulance</button>
+        <button onclick="window.location.href='tel:9876543210'">Mom</button>
+        <button onclick="window.location.href='tel:9876543211'">Dad</button>
+    </section>
+
+    <!-- Ride Safety Check -->
+    <section id="rideCheck">
+        <button id="rideBtn">Ride Safety Check</button>
+        <div id="rideForm" style="display:none;">
+            <input type="text" id="vehicleNumber" placeholder="Vehicle Number"/>
+            <input type="text" id="driverName" placeholder="Driver Name"/>
+            <button id="startRideBtn">Start Ride</button>
+        </div>
+    </section>
+
+    <!-- Report Suspicious Activity -->
+    <section id="reportActivity">
+        <button id="reportBtn">Report Suspicious Activity</button>
+        <div id="reportForm" style="display:none;">
+            <textarea id="reportDescription" placeholder="Describe the incident..."></textarea>
+            <input type="text" id="reportLocation" placeholder="Location / Place"/>
+            <input type="file" id="reportMedia" accept="image/*;capture=camera"/>
+            <button id="submitReportBtn">Submit Report</button>
+        </div>
+    </section>
+
+    <!-- Fake Call -->
+    <section id="fakeCall">
+        <button id="fakeCallBtn">📞 Fake Call</button>
+        <div id="callScreen" style="display:none; text-align:center; border:1px solid #ccc; padding:20px; margin-top:10px;">
+            <h2>Incoming Call...</h2>
+            <p id="callerName">Mom</p>
+            <button onclick="endFakeCall()">Decline</button>
+            <button onclick="endFakeCall()">Accept</button>
+        </div>
+        <!-- Direct ringtone file -->
+        <audio id="ringtone" src="ringtone.mp3" preload="auto"></audio>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+<script src="map.js"></script>
+<script src="report.js"></script>
+
+<!-- Fake Call Script -->
+<script>
+const fakeCallBtn = document.getElementById("fakeCallBtn");
+const callScreen = document.getElementById("callScreen");
+const ringtone = document.getElementById("ringtone");
+
+fakeCallBtn.addEventListener("click", () => {
+    callScreen.style.display = "block";   // show call screen
+    ringtone.currentTime = 0;             // restart from beginning
+    ringtone.play();                      // play ringtone (works after click)
+});
+
+function endFakeCall() {
+    callScreen.style.display = "none";    // hide call screen
+    ringtone.pause();                     // stop ringtone
+    ringtone.currentTime = 0;
+}
+</script>
+
+</body>
+</html>

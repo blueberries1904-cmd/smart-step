@@ -1,0 +1,95 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f2f6ff;
+}
+
+header {
+  background: #4a90e2;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+#map {
+  height: 20vh;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+/* Emergency Buttons at the top */
+#emergencyButtons {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 20px;
+}
+
+#emergencyButtons button {
+    flex: 1;
+    margin: 0 5px;
+    border-radius: 25px;
+    font-size: 18px;
+    padding: 12px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+#emergencyButtons button:hover {
+    transform: scale(1.05);
+}
+
+/* Section Styling */
+section {
+  margin: 15px 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  margin: 5px 0;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+input, textarea {
+  width: calc(100% - 20px);
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+textarea {
+  resize: vertical;
+}
+#fakeCall button {
+    background: #4a90e2;
+    color: white;
+    font-weight: bold;
+}
+
+#callScreen {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fff3f3;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
